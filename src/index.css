@@ -1,0 +1,277 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", "Segoe UI", Tahoma, Arial, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  .font-mono-num {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==================== PRINT ENGINE (A4 LANDSCAPE) ==================== */
+@page {
+  size: A4 landscape;
+  margin: 6mm 8mm;
+}
+
+@media screen {
+  #erpPrintStage {
+    display: none;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  body.printing-erp > *:not(#erpPrintStage) {
+    display: none !important;
+  }
+
+  body.printing-erp #erpPrintStage {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    direction: rtl !important;
+    color: #0f172a !important;
+    background: #ffffff !important;
+    font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;
+  }
+
+  #erpPrintStage * {
+    box-sizing: border-box;
+  }
+
+  #erpPrintStage .pr-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  #erpPrintStage .pr-header.is-po {
+    border-bottom-color: #059669;
+  }
+
+  #erpPrintStage .pr-header.is-dv {
+    border-bottom-color: #1d4ed8;
+  }
+
+  #erpPrintStage .pr-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  #erpPrintStage .pr-logo {
+    width: 88px;
+    height: 44px;
+    object-fit: contain;
+  }
+
+  #erpPrintStage .pr-company {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 2px;
+    color: #0f172a;
+  }
+
+  #erpPrintStage .pr-meta-sub {
+    font-size: 8.5px;
+    color: #475569;
+  }
+
+  #erpPrintStage .pr-title {
+    text-align: left;
+  }
+
+  #erpPrintStage .pr-title small {
+    display: block;
+    font-size: 8.5px;
+    font-weight: 700;
+    color: #1d4ed8;
+  }
+
+  #erpPrintStage .pr-title h1 {
+    font-size: 18px;
+    margin: 0;
+    color: #0f172a;
+  }
+
+  #erpPrintStage .pr-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  #erpPrintStage .pr-panel {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 8px 10px;
+    break-inside: avoid;
+  }
+
+  #erpPrintStage .pr-panel h2 {
+    font-size: 10px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 5px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 3px;
+  }
+
+  #erpPrintStage .pr-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px 10px;
+  }
+
+  #erpPrintStage .pr-field {
+    font-size: 8.5px;
+  }
+
+  #erpPrintStage .pr-field b {
+    display: block;
+    color: #64748b;
+    font-size: 7.5px;
+    font-weight: 600;
+  }
+
+  #erpPrintStage table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5px;
+    margin-bottom: 10px;
+  }
+
+  #erpPrintStage th {
+    background: #f1f5f9 !important;
+    color: #1e293b;
+    text-align: center;
+    padding: 6px 5px;
+    border: 1px solid #cbd5e1;
+    font-size: 8px;
+    font-weight: 700;
+  }
+
+  #erpPrintStage td {
+    padding: 5px 6px;
+    border: 1px solid #e2e8f0;
+    vertical-align: middle;
+    text-align: center;
+  }
+
+  #erpPrintStage tbody tr {
+    break-inside: avoid;
+  }
+
+  #erpPrintStage .pr-desc {
+    text-align: right !important;
+    white-space: pre-wrap;
+  }
+
+  #erpPrintStage .pr-img {
+    width: 20mm;
+    height: 20mm;
+    object-fit: contain;
+    margin: auto;
+    display: block;
+  }
+
+  #erpPrintStage .pr-bottom {
+    display: grid;
+    grid-template-columns: 1fr 62mm;
+    gap: 10px;
+    align-items: start;
+  }
+
+  #erpPrintStage .pr-notes {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 8px 10px;
+    min-height: 22mm;
+    break-inside: avoid;
+    font-size: 8.5px;
+  }
+
+  #erpPrintStage .pr-totals {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 8px 10px;
+    break-inside: avoid;
+  }
+
+  #erpPrintStage .pr-total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    font-size: 8.5px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  #erpPrintStage .pr-total-row.final {
+    border-bottom: 0;
+    padding-top: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #059669;
+  }
+
+  #erpPrintStage .pr-signs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+    break-inside: avoid;
+  }
+
+  #erpPrintStage .pr-sign {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    min-height: 18mm;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 8.5px;
+  }
+
+  #erpPrintStage .pr-sign span {
+    display: block;
+    margin-top: 14px;
+    border-top: 1px solid #94a3b8;
+    padding-top: 3px;
+    color: #64748b;
+    font-size: 7.5px;
+  }
+
+  #erpPrintStage .pr-footer {
+    border-top: 1px solid #cbd5e1;
+    margin-top: 10px;
+    padding-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5px;
+    color: #64748b;
+  }
+}

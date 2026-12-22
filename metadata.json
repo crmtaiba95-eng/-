@@ -1,0 +1,8 @@
+{
+  "name": "LABBY Procurement ERP",
+  "description": "نظام متكامل لإدارة المشتريات، مقارنة عروض الأسعار، أوامر الشراء، فواتير الموردين، والمخزون بتشفير محلي كامل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
