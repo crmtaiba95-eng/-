@@ -318,13 +318,13 @@ export const QuotePage: React.FC = () => {
   const activeCatalog = (db.catalog || []).filter(c => c.active !== false);
 
   return (
-    <div className="space-y-6 pb-24">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">
+    <div className="space-y-3 pb-16">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+          <h1 className="text-lg font-bold text-slate-900 dark:text-slate-100">
             {existingQuote ? `عرض السعر (${existingQuote.no})` : 'منشئ عروض الأسعار'}
           </h1>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
             تسجيل أسعار الموردين وربطها بطلبات الشراء وبنود دليل الأصناف
           </p>
         </div>
@@ -332,7 +332,7 @@ export const QuotePage: React.FC = () => {
           <button
             type="button"
             onClick={() => setEditingQuoteId(null)}
-            className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 whitespace-nowrap shrink-0"
           >
             + عرض سعر جديد
           </button>
@@ -340,24 +340,24 @@ export const QuotePage: React.FC = () => {
       </div>
 
       {isLocked && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-300">
+        <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-300">
           هذا العرض مرّسى أو مرتبط بأمر شراء صادر. لحماية السجلات المعتمدة لا يمكن الكتابة فوقه مباشرة — استخدم{' '}
           <strong>حفظ كنسخة جديدة</strong>.
         </div>
       )}
 
       {/* Section 1: PR & Supplier */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-        <h2 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
+      <section className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
+        <h2 className="mb-2.5 border-b border-slate-100 pb-1.5 text-xs font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
           1. ربط طلب الشراء وبيانات المورد
         </h2>
-        <div className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <label className="mb-1 block font-semibold text-slate-700 dark:text-slate-300">مرجع طلب الشراء (RFQ)</label>
             <select
               value={rfq}
               onChange={e => handleSelectRfq(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono-num outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono-num outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             >
               <option value="">بدون طلب مسبق / مباشر</option>
               {(db.requests || []).map(r => (
@@ -375,7 +375,7 @@ export const QuotePage: React.FC = () => {
               dir="ltr"
               value={no}
               onChange={e => setNo(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono-num outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono-num outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
 
@@ -386,7 +386,7 @@ export const QuotePage: React.FC = () => {
               dir="ltr"
               value={date}
               onChange={e => setDate(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono-num outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono-num outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
 
@@ -395,7 +395,7 @@ export const QuotePage: React.FC = () => {
             <select
               value={supplierId}
               onChange={e => handleSelectSupplier(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             >
               <option value="">إدخال يدوي / اختر مورداً...</option>
               {(db.suppliers || []).map(s => (
@@ -412,7 +412,7 @@ export const QuotePage: React.FC = () => {
               type="text"
               value={supplier}
               onChange={e => setSupplier(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
           <div>
@@ -421,7 +421,7 @@ export const QuotePage: React.FC = () => {
               type="text"
               value={contact}
               onChange={e => setContact(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
           <div>
@@ -431,7 +431,7 @@ export const QuotePage: React.FC = () => {
               dir="ltr"
               value={phone}
               onChange={e => setPhone(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono-num outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono-num outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
           <div>
@@ -441,24 +441,24 @@ export const QuotePage: React.FC = () => {
               dir="ltr"
               value={email}
               onChange={e => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
         </div>
       </section>
 
       {/* Section 2: Commercial Terms */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-        <h2 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
+      <section className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
+        <h2 className="mb-2.5 border-b border-slate-100 pb-1.5 text-xs font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
           2. الشروط التجارية والعملة
         </h2>
-        <div className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-2 lg:grid-cols-5">
           <div>
             <label className="mb-1 block font-semibold text-slate-700 dark:text-slate-300">العملة</label>
             <select
               value={currency}
               onChange={e => setCurrency(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             >
               {ALL_CURRENCIES.map(c => (
                 <option key={c} value={c}>
@@ -474,7 +474,7 @@ export const QuotePage: React.FC = () => {
               value={validity}
               onChange={e => handleValidityChange(e.target.value)}
               placeholder="14 يوم"
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
           <div>
@@ -484,7 +484,7 @@ export const QuotePage: React.FC = () => {
               dir="ltr"
               value={validUntil}
               onChange={e => setValidUntil(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono-num outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono-num outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
           <div>
@@ -494,7 +494,7 @@ export const QuotePage: React.FC = () => {
               value={delivery}
               onChange={e => handleDeliveryChange(e.target.value)}
               placeholder="7 أيام / فوري"
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
           <div>
@@ -504,38 +504,38 @@ export const QuotePage: React.FC = () => {
               value={payment}
               onChange={e => setPayment(e.target.value)}
               placeholder="نقداً / تحويل بنكي"
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
         </div>
       </section>
 
       {/* Section 3: Line Items */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2 dark:border-slate-800">
-          <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">3. جدول بنود عرض السعر</h2>
+      <section className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-1.5 dark:border-slate-800">
+          <h2 className="text-xs font-bold text-slate-900 dark:text-slate-100">3. جدول بنود عرض السعر</h2>
           <button
             type="button"
             onClick={() => setItems(prev => [...prev, { ...BLANK_LINE }])}
-            className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-slate-700"
+            className="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-slate-800 dark:bg-slate-700 whitespace-nowrap shrink-0"
           >
-            <Plus className="h-3.5 w-3.5" />
+            <Plus className="h-3 w-3" />
             إضافة بند
           </button>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[780px] text-right text-xs">
+          <table className="w-full min-w-[740px] text-right text-xs">
             <thead>
               <tr className="border-b border-slate-200 text-[11px] font-semibold text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                <th className="w-16 pb-2">الصورة</th>
-                <th className="pb-2">الوصف والمواصفات</th>
-                <th className="w-40 pb-2">صنف الدليل (SKU)</th>
-                <th className="w-24 pb-2">الكمية</th>
-                <th className="w-24 pb-2">الوحدة</th>
-                <th className="w-32 pb-2">سعر الوحدة</th>
-                <th className="w-32 pb-2">الإجمالي</th>
-                <th className="w-10 pb-2"></th>
+                <th className="w-12 pb-1.5">الصورة</th>
+                <th className="pb-1.5">الوصف والمواصفات</th>
+                <th className="w-36 pb-1.5">صنف الدليل (SKU)</th>
+                <th className="w-20 pb-1.5">الكمية</th>
+                <th className="w-20 pb-1.5">الوحدة</th>
+                <th className="w-28 pb-1.5">سعر الوحدة</th>
+                <th className="w-28 pb-1.5">الإجمالي</th>
+                <th className="w-8 pb-1.5"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -543,10 +543,10 @@ export const QuotePage: React.FC = () => {
                 const imgSrc = safeImg(it.image || (it.imageId ? imageCache[it.imageId] : ''));
                 const lineTotal = (+it.qty || 0) * (+it.price || 0);
                 return (
-                  <tr key={idx} className="align-top">
-                    <td className="py-2.5 pl-2">
+                  <tr key={idx} className="align-middle">
+                    <td className="py-1.5 pl-2">
                       {imgSrc ? (
-                        <div className="relative h-12 w-12 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700">
+                        <div className="relative h-9 w-9 overflow-hidden rounded-md border border-slate-200 dark:border-slate-700">
                           <img src={imgSrc} alt="" className="h-full w-full object-cover" />
                           <button
                             type="button"
@@ -558,8 +558,8 @@ export const QuotePage: React.FC = () => {
                           </button>
                         </div>
                       ) : (
-                        <label className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-lg border border-dashed border-slate-300 bg-slate-50 text-slate-400 hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800">
-                          <ImagePlus className="h-4 w-4" />
+                        <label className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-dashed border-slate-300 bg-slate-50 text-slate-400 hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800">
+                          <ImagePlus className="h-3.5 w-3.5" />
                           <input
                             type="file"
                             accept="image/*"
@@ -570,17 +570,17 @@ export const QuotePage: React.FC = () => {
                       )}
                     </td>
 
-                    <td className="py-2.5 pl-2">
+                    <td className="py-1.5 pl-2">
                       <input
                         type="text"
                         value={it.desc}
                         onChange={e => updateItem(idx, { desc: e.target.value })}
                         placeholder="وصف الصنف..."
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        className="w-full rounded-md border border-slate-200 bg-slate-50 px-2 py-1 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                       />
                     </td>
 
-                    <td className="py-2.5 pl-2">
+                    <td className="py-1.5 pl-2">
                       <select
                         value={it.catalogId || ''}
                         onChange={e => {
@@ -595,7 +595,7 @@ export const QuotePage: React.FC = () => {
                             updateItem(idx, { catalogId: undefined });
                           }
                         }}
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        className="w-full rounded-md border border-slate-200 bg-slate-50 px-2 py-1 outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                       >
                         <option value="">تلقائي</option>
                         {activeCatalog.map(c => (
@@ -606,7 +606,7 @@ export const QuotePage: React.FC = () => {
                       </select>
                     </td>
 
-                    <td className="py-2.5 pl-2">
+                    <td className="py-1.5 pl-2">
                       <input
                         type="number"
                         min="0.01"
@@ -614,20 +614,20 @@ export const QuotePage: React.FC = () => {
                         dir="ltr"
                         value={it.qty}
                         onChange={e => updateItem(idx, { qty: Number(e.target.value) })}
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono-num outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        className="w-full rounded-md border border-slate-200 bg-slate-50 px-2 py-1 font-mono-num outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                       />
                     </td>
 
-                    <td className="py-2.5 pl-2">
+                    <td className="py-1.5 pl-2">
                       <input
                         type="text"
                         value={it.unit}
                         onChange={e => updateItem(idx, { unit: e.target.value })}
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        className="w-full rounded-md border border-slate-200 bg-slate-50 px-2 py-1 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                       />
                     </td>
 
-                    <td className="py-2.5 pl-2">
+                    <td className="py-1.5 pl-2">
                       <input
                         type="number"
                         min="0"
@@ -635,23 +635,23 @@ export const QuotePage: React.FC = () => {
                         dir="ltr"
                         value={it.price}
                         onChange={e => updateItem(idx, { price: Number(e.target.value) })}
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono-num outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        className="w-full rounded-md border border-slate-200 bg-slate-50 px-2 py-1 font-mono-num outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                       />
                     </td>
 
-                    <td className="py-3.5 pl-2 font-mono-num font-bold text-slate-900 dark:text-slate-100">
+                    <td className="py-1.5 pl-2 font-mono-num font-bold text-slate-900 dark:text-slate-100">
                       {fmt(lineTotal)}
                     </td>
 
-                    <td className="py-2.5">
+                    <td className="py-1.5">
                       {items.length > 1 && (
                         <button
                           type="button"
                           onClick={() => setItems(prev => prev.filter((_, i) => i !== idx))}
-                          className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40"
+                          className="rounded-md p-1 text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40"
                           aria-label="حذف البند"
                         >
-                          <Trash2 className="h-4 w-4" />
+                          <Trash2 className="h-3.5 w-3.5" />
                         </button>
                       )}
                     </td>
@@ -664,11 +664,11 @@ export const QuotePage: React.FC = () => {
       </section>
 
       {/* Section 4: Discount, Tax, Origin & Notes */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-        <h2 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
+      <section className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
+        <h2 className="mb-2.5 border-b border-slate-100 pb-1.5 text-xs font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
           4. الحسميات والضريبة والملاحظات
         </h2>
-        <div className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-3">
           <div>
             <label className="mb-1 block font-semibold text-slate-700 dark:text-slate-300">
               الخصم ({currencyLabel(currency)})
@@ -680,7 +680,7 @@ export const QuotePage: React.FC = () => {
               dir="ltr"
               value={discount}
               onChange={e => setDiscount(Number(e.target.value))}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono-num outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono-num outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
           <div>
@@ -692,7 +692,7 @@ export const QuotePage: React.FC = () => {
               dir="ltr"
               value={tax}
               onChange={e => setTax(Number(e.target.value))}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono-num outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono-num outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
           <div>
@@ -702,24 +702,24 @@ export const QuotePage: React.FC = () => {
               value={origin}
               onChange={e => setOrigin(e.target.value)}
               placeholder="ألمانيا / إيطاليا / محلي"
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
         </div>
-        <div className="mt-4 text-xs">
+        <div className="mt-2.5 text-xs">
           <label className="mb-1 block font-semibold text-slate-700 dark:text-slate-300">ملاحظات وشروط إضافية</label>
           <textarea
             rows={2}
             value={notes}
             onChange={e => setNotes(e.target.value)}
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            className="w-full rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 outline-none focus:border-blue-600 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
         </div>
       </section>
 
       {/* Sticky Bottom Summary & Action Bar */}
-      <div className="sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white/95 px-5 py-3.5 shadow-lg backdrop-blur-sm dark:border-slate-700 dark:bg-slate-900/95">
-        <div className="flex flex-wrap items-center gap-5 text-xs">
+      <div className="sticky bottom-2 z-10 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white/95 px-3.5 py-2 shadow-lg backdrop-blur-sm dark:border-slate-700 dark:bg-slate-900/95">
+        <div className="flex flex-wrap items-center gap-4 text-xs">
           <div>
             <span className="text-slate-500 dark:text-slate-400">الفرعي: </span>
             <span className="font-mono-num font-semibold text-slate-800 dark:text-slate-200">
@@ -738,19 +738,19 @@ export const QuotePage: React.FC = () => {
               {fmt(computedTotals.taxv)}
             </span>
           </div>
-          <div className="text-sm">
+          <div className="text-xs">
             <span className="font-semibold text-slate-600 dark:text-slate-300">الإجمالي: </span>
-            <span className="font-mono-num font-bold text-blue-700 dark:text-blue-400">
+            <span className="font-mono-num text-sm font-bold text-blue-700 dark:text-blue-400">
               {fmt(computedTotals.total)} {currencyLabel(currency)}
             </span>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs">
           <button
             type="button"
             onClick={() => void handlePrint()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 whitespace-nowrap shrink-0"
           >
             <Printer className="h-3.5 w-3.5" />
             طباعة A4
@@ -760,7 +760,7 @@ export const QuotePage: React.FC = () => {
             <button
               type="button"
               onClick={() => void handleSave(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100 px-3.5 py-2 font-semibold text-slate-800 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-100 px-3 py-1.5 font-semibold text-slate-800 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 whitespace-nowrap shrink-0"
             >
               <Copy className="h-3.5 w-3.5" />
               حفظ كنسخة جديدة
@@ -771,7 +771,7 @@ export const QuotePage: React.FC = () => {
             <button
               type="button"
               onClick={() => void handleSave(false)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-5 py-2 font-semibold text-white hover:bg-blue-800"
+              className="inline-flex items-center gap-1 rounded-md bg-blue-700 px-4 py-1.5 font-semibold text-white hover:bg-blue-800 whitespace-nowrap shrink-0"
             >
               <Save className="h-3.5 w-3.5" />
               {existingQuote ? 'حفظ التعديلات' : 'حفظ العرض'}

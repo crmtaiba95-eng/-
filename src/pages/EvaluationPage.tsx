@@ -70,36 +70,36 @@ export const EvaluationPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">تقييم أداء الموردين</h1>
-        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+    <div className="space-y-3.5">
+      <div className="flex flex-wrap items-baseline gap-2.5">
+        <h1 className="text-lg font-bold text-slate-900 dark:text-slate-100">تقييم أداء الموردين</h1>
+        <p className="text-[11px] text-slate-500 dark:text-slate-400">
           نموذج تقييم موزون: الجودة 40% · تنافسية الأسعار 35% · الالتزام بالتوريد 25%
         </p>
       </div>
 
       {db.suppliers.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white py-14 text-center text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-900">
+        <div className="rounded-lg border border-dashed border-slate-300 bg-white py-6 text-center text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-900">
           أضف مورداً أولاً في صفحة الموردين لتتمكن من تقييم أدائه.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {/* Form */}
           <form
             onSubmit={handleSaveEval}
-            className="rounded-xl border border-slate-200 bg-white p-5 text-xs dark:border-slate-800 dark:bg-slate-900"
+            className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs dark:border-slate-800 dark:bg-slate-900"
           >
-            <h2 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold dark:border-slate-800">
+            <h2 className="mb-3 border-b border-slate-100 pb-1.5 text-xs font-bold dark:border-slate-800">
               بطاقة تقييم المورد
             </h2>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               <div>
                 <label className="mb-1 block font-semibold">اختر المورد</label>
                 <select
                   value={selectedId}
                   onChange={e => setSelectedId(e.target.value)}
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800"
                 >
                   {db.suppliers.map(s => (
                     <option key={s.id} value={s.id}>
@@ -140,20 +140,20 @@ export const EvaluationPage: React.FC = () => {
                   value={notes}
                   onChange={e => setNotes(e.target.value)}
                   placeholder="ملاحظات حول الالتزام أو خدمة ما بعد البيع..."
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800"
                 />
               </div>
 
-              <div className="flex items-center justify-between border-t border-slate-100 pt-3 dark:border-slate-800">
+              <div className="flex items-center justify-between border-t border-slate-100 pt-2.5 dark:border-slate-800">
                 <div>
                   <span className="text-slate-500">النتيجة الموزونة: </span>
-                  <span className="font-mono-num text-lg font-bold text-emerald-700 dark:text-emerald-400">
+                  <span className="font-mono-num text-base font-bold text-emerald-700 dark:text-emerald-400">
                     {previewScore}%
                   </span>
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800"
+                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-700 px-3.5 py-1.5 font-semibold text-white hover:bg-blue-800"
                 >
                   <Save className="h-3.5 w-3.5" />
                   اعتماد التقييم
@@ -163,15 +163,15 @@ export const EvaluationPage: React.FC = () => {
           </form>
 
           {/* Leaderboard */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 text-xs dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold dark:border-slate-800">
+          <div className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs dark:border-slate-800 dark:bg-slate-900">
+            <h2 className="mb-3 border-b border-slate-100 pb-1.5 text-xs font-bold dark:border-slate-800">
               تصنيف الموردين المعتمدين
             </h2>
             <div className="divide-y divide-slate-100 dark:divide-slate-800">
               {leaderboard.map((entry, idx) => (
-                <div key={entry.supplier.id} className="flex items-center justify-between gap-3 py-3">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 font-mono-num font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                <div key={entry.supplier.id} className="flex items-center justify-between gap-2.5 py-2">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-100 font-mono-num font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                       {idx + 1}
                     </span>
                     <div className="min-w-0">

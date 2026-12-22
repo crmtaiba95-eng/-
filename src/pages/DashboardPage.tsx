@@ -176,12 +176,12 @@ export const DashboardPage: React.FC = () => {
   const recentQuotes = useMemo(() => (db.quotes || []).slice(0, 5), [db.quotes]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3.5">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">لوحة التحكم التنفيذية</h1>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+          <h1 className="text-lg font-bold text-slate-900 dark:text-slate-100">لوحة التحكم التنفيذية</h1>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
             متابعة دورة المشتريات من الطلب وحتى الاستلام المخزني والفوترة
           </p>
         </div>
@@ -189,7 +189,7 @@ export const DashboardPage: React.FC = () => {
           <button
             type="button"
             onClick={() => openRequestModal(null)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
           >
             <Plus className="h-3.5 w-3.5" />
             طلب شراء جديد
@@ -197,7 +197,7 @@ export const DashboardPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('quote', { quoteId: null })}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-800"
+            className="inline-flex items-center gap-1 rounded-md bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-800 whitespace-nowrap shrink-0"
           >
             <Plus className="h-3.5 w-3.5" />
             عرض سعر جديد
@@ -207,10 +207,10 @@ export const DashboardPage: React.FC = () => {
 
       {/* Collapsible Action Alerts Strip */}
       {alerts.length > 0 && (
-        <section className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-900/50 dark:bg-amber-950/20">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <AlertTriangle className="h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400" />
+        <section className="rounded-lg border border-amber-200 bg-amber-50/70 p-2.5 dark:border-amber-900/50 dark:bg-amber-950/20">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-700 dark:text-amber-400" />
               <div className="text-xs">
                 <span className="font-bold text-slate-900 dark:text-slate-100">
                   تنبيهات تشغيلية ({alerts.length})
@@ -219,11 +219,11 @@ export const DashboardPage: React.FC = () => {
                 <span className="text-slate-700 dark:text-slate-300">{alerts[0].title}</span>
               </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={alerts[0].onClick}
-                className="rounded-md bg-white px-2.5 py-1 text-xs font-semibold text-amber-800 border border-amber-200 hover:bg-amber-100/60 dark:border-amber-800 dark:bg-slate-900 dark:text-amber-300"
+                className="rounded-md border border-amber-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-amber-800 hover:bg-amber-100/60 dark:border-amber-800 dark:bg-slate-900 dark:text-amber-300 whitespace-nowrap shrink-0"
               >
                 {alerts[0].actionLabel}
               </button>
@@ -231,21 +231,21 @@ export const DashboardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setAlertsExpanded(v => !v)}
-                  className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-amber-100/60 dark:text-slate-300 dark:hover:bg-amber-900/30"
+                  className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-amber-100/60 dark:text-slate-300 dark:hover:bg-amber-900/30 whitespace-nowrap shrink-0"
                 >
                   {alertsExpanded ? 'طيّ' : 'عرض الكل'}
-                  {alertsExpanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                  {alertsExpanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
                 </button>
               )}
             </div>
           </div>
 
           {alertsExpanded && (
-            <div className="mt-3 grid grid-cols-1 gap-2 border-t border-amber-200/80 pt-3 md:grid-cols-2 dark:border-amber-900/50">
+            <div className="mt-2 grid grid-cols-1 gap-1.5 border-t border-amber-200/80 pt-2 md:grid-cols-2 dark:border-amber-900/50">
               {alerts.map(al => (
                 <div
                   key={al.id}
-                  className="flex items-center justify-between gap-3 rounded-lg bg-white/80 px-3 py-2.5 dark:bg-slate-900/70"
+                  className="flex items-center justify-between gap-2 rounded-md bg-white/80 px-2.5 py-1.5 dark:bg-slate-900/70"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-xs font-semibold text-slate-900 dark:text-slate-100">{al.title}</p>
@@ -254,7 +254,7 @@ export const DashboardPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={al.onClick}
-                    className="shrink-0 text-xs font-semibold text-blue-700 hover:underline dark:text-blue-400"
+                    className="shrink-0 text-[11px] font-semibold text-blue-700 hover:underline dark:text-blue-400"
                   >
                     {al.actionLabel}
                   </button>
@@ -266,85 +266,93 @@ export const DashboardPage: React.FC = () => {
       )}
 
       {/* 4 KPI Cards */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <button
           type="button"
           onClick={() => navigate('requests')}
-          className="rounded-xl border border-slate-200 bg-white p-5 text-right transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
+          className="rounded-lg border border-slate-200 bg-white p-3 text-right transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
         >
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
             <span>طلبات شراء نشطة</span>
-            <ClipboardList className="h-4 w-4 text-blue-700 dark:text-blue-400" />
+            <ClipboardList className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" />
           </div>
-          <p className="mt-3 font-mono-num text-3xl font-bold text-slate-900 dark:text-slate-100">
-            {openRequests.length}
-          </p>
-          <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-            إجمالي الطلبات: <span className="font-mono-num">{db.requests.length}</span>
-          </p>
+          <div className="mt-1.5 flex items-baseline justify-between gap-2">
+            <p className="font-mono-num text-2xl font-bold text-slate-900 dark:text-slate-100">
+              {openRequests.length}
+            </p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              الإجمالي: <span className="font-mono-num font-semibold">{db.requests.length}</span>
+            </p>
+          </div>
         </button>
 
         <button
           type="button"
           onClick={() => navigate('archive')}
-          className="rounded-xl border border-slate-200 bg-white p-5 text-right transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
+          className="rounded-lg border border-slate-200 bg-white p-3 text-right transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
         >
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
             <span>عروض الأسعار</span>
-            <FileText className="h-4 w-4 text-indigo-700 dark:text-indigo-400" />
+            <FileText className="h-3.5 w-3.5 text-indigo-700 dark:text-indigo-400" />
           </div>
-          <p className="mt-3 font-mono-num text-3xl font-bold text-slate-900 dark:text-slate-100">
-            {db.quotes.length}
-          </p>
-          <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-            مرّساة: <span className="font-mono-num">{db.quotes.filter(q => q.awarded).length}</span>
-          </p>
+          <div className="mt-1.5 flex items-baseline justify-between gap-2">
+            <p className="font-mono-num text-2xl font-bold text-slate-900 dark:text-slate-100">
+              {db.quotes.length}
+            </p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              مرّساة: <span className="font-mono-num font-semibold">{db.quotes.filter(q => q.awarded).length}</span>
+            </p>
+          </div>
         </button>
 
         <button
           type="button"
           onClick={() => navigate('orders')}
-          className="rounded-xl border border-slate-200 bg-white p-5 text-right transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
+          className="rounded-lg border border-slate-200 bg-white p-3 text-right transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
         >
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
             <span>أوامر الشراء</span>
-            <Receipt className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
+            <Receipt className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
           </div>
-          <p className="mt-3 font-mono-num text-3xl font-bold text-slate-900 dark:text-slate-100">
-            {db.purchaseOrders.length}
-          </p>
-          <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-            مستلمة بالكامل:{' '}
-            <span className="font-mono-num">
-              {db.purchaseOrders.filter(p => p.status === 'مستلم بالكامل').length}
-            </span>
-          </p>
+          <div className="mt-1.5 flex items-baseline justify-between gap-2">
+            <p className="font-mono-num text-2xl font-bold text-slate-900 dark:text-slate-100">
+              {db.purchaseOrders.length}
+            </p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              مستلمة:{' '}
+              <span className="font-mono-num font-semibold">
+                {db.purchaseOrders.filter(p => p.status === 'مستلم بالكامل').length}
+              </span>
+            </p>
+          </div>
         </button>
 
         <button
           type="button"
           onClick={() => navigate('suppliers')}
-          className="rounded-xl border border-slate-200 bg-white p-5 text-right transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
+          className="rounded-lg border border-slate-200 bg-white p-3 text-right transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
         >
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
             <span>الموردون المعتمدون</span>
-            <Users className="h-4 w-4 text-slate-700 dark:text-slate-300" />
+            <Users className="h-3.5 w-3.5 text-slate-700 dark:text-slate-300" />
           </div>
-          <p className="mt-3 font-mono-num text-3xl font-bold text-slate-900 dark:text-slate-100">
-            {db.suppliers.length}
-          </p>
-          <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-            أصناف المخزون: <span className="font-mono-num">{db.inventoryItems.length}</span>
-          </p>
+          <div className="mt-1.5 flex items-baseline justify-between gap-2">
+            <p className="font-mono-num text-2xl font-bold text-slate-900 dark:text-slate-100">
+              {db.suppliers.length}
+            </p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              أصناف المخزون: <span className="font-mono-num font-semibold">{db.inventoryItems.length}</span>
+            </p>
+          </div>
         </button>
       </section>
 
       {/* Spend Chart + Workflow Queue */}
-      <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="h-[300px] w-[500px] rounded-xl border border-slate-200 bg-white p-5 lg:col-span-2 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
+      <section className="grid grid-cols-1 gap-3.5 lg:grid-cols-3">
+        <div className="flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-3.5 lg:col-span-2 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2 dark:border-slate-800">
             <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+              <h2 className="text-xs font-bold text-slate-900 dark:text-slate-100">
                 حجم الإنفاق الشهري المعتمد (آخر 6 أشهر)
               </h2>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -352,15 +360,15 @@ export const DashboardPage: React.FC = () => {
               </p>
             </div>
             <div className="text-left">
-              <span className="font-mono-num text-base font-bold text-slate-900 dark:text-slate-100">
+              <span className="font-mono-num text-sm font-bold text-slate-900 dark:text-slate-100">
                 {fmt(spendChart.total6m)} {currencyLabel(baseCur)}
               </span>
             </div>
           </div>
 
-          <div className="relative mt-5 flex h-52 items-end gap-3 border-b border-slate-200 pb-2 pt-4 dark:border-slate-800">
+          <div className="relative mt-3 flex h-40 items-end gap-2.5 border-b border-slate-200 pb-1.5 pt-3 dark:border-slate-800">
             {/* Subtle horizontal gridlines */}
-            <div className="pointer-events-none absolute inset-x-0 top-4 bottom-2 flex flex-col justify-between">
+            <div className="pointer-events-none absolute inset-x-0 top-3 bottom-1.5 flex flex-col justify-between">
               <div className="border-t border-dashed border-slate-200/70 dark:border-slate-800" />
               <div className="border-t border-dashed border-slate-200/70 dark:border-slate-800" />
               <div className="border-t border-dashed border-slate-200/70 dark:border-slate-800" />
@@ -369,17 +377,17 @@ export const DashboardPage: React.FC = () => {
             {spendChart.months.map(m => {
               const pct = spendChart.max > 0 ? Math.max(m.amount > 0 ? 6 : 2, Math.round((m.amount / spendChart.max) * 100)) : 2;
               return (
-                <div key={m.key} className="group relative z-10 flex h-full flex-1 flex-col items-center justify-end gap-2">
-                  <div className="pointer-events-none absolute -top-6 hidden rounded bg-slate-900 px-2 py-0.5 font-mono-num text-[10px] text-white group-hover:block dark:bg-slate-700">
+                <div key={m.key} className="group relative z-10 flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+                  <div className="pointer-events-none absolute -top-5 hidden rounded bg-slate-900 px-1.5 py-0.5 font-mono-num text-[10px] text-white group-hover:block dark:bg-slate-700">
                     {fmt(m.amount)} ({m.count})
                   </div>
                   <div
-                    className={`w-full max-w-[44px] rounded-t-md transition-all ${
+                    className={`w-full max-w-[38px] rounded-t transition-all ${
                       m.amount > 0 ? 'bg-blue-700 group-hover:bg-blue-600' : 'bg-slate-200 dark:bg-slate-800'
                     }`}
                     style={{ height: `${pct}%` }}
                   />
-                  <span className="text-[11px] font-medium text-slate-600 dark:text-slate-400">{m.label}</span>
+                  <span className="text-[10px] font-medium text-slate-600 dark:text-slate-400">{m.label}</span>
                 </div>
               );
             })}
@@ -387,11 +395,11 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* Workflow Shortcuts */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="border-b border-slate-100 pb-3 text-sm font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
+        <div className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="border-b border-slate-100 pb-2 text-xs font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
             مسار العمل السريع
           </h2>
-          <div className="mt-4 space-y-2.5">
+          <div className="mt-2.5 space-y-1.5">
             {[
               {
                 label: 'تسجيل مورد جديد',
@@ -430,13 +438,13 @@ export const DashboardPage: React.FC = () => {
                   key={item.label}
                   type="button"
                   onClick={item.onClick}
-                  className="flex w-full items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-right transition-colors hover:border-blue-300 hover:bg-blue-50/40 dark:border-slate-800 dark:bg-slate-800/50 dark:hover:border-blue-800 dark:hover:bg-blue-950/30"
+                  className="flex w-full items-center justify-between gap-2 rounded-md border border-slate-200 bg-slate-50/70 px-2.5 py-1.5 text-right transition-colors hover:border-blue-300 hover:bg-blue-50/40 dark:border-slate-800 dark:bg-slate-800/50 dark:hover:border-blue-800 dark:hover:bg-blue-950/30"
                 >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <Icon className="h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400" />
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <Icon className="h-3.5 w-3.5 shrink-0 text-blue-700 dark:text-blue-400" />
                     <div className="min-w-0">
                       <p className="truncate text-xs font-semibold text-slate-900 dark:text-slate-100">{item.label}</p>
-                      <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{item.sub}</p>
+                      <p className="truncate text-[10px] text-slate-500 dark:text-slate-400">{item.sub}</p>
                     </div>
                   </div>
                   <ArrowUpLeft className="h-3.5 w-3.5 shrink-0 text-slate-400" />
@@ -448,26 +456,26 @@ export const DashboardPage: React.FC = () => {
       </section>
 
       {/* Recent Requests & Recent Quotes */}
-      <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">أحدث طلبات الشراء</h2>
+      <section className="grid grid-cols-1 gap-3.5 lg:grid-cols-2">
+        <div className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+            <h2 className="text-xs font-bold text-slate-900 dark:text-slate-100">أحدث طلبات الشراء</h2>
             <button
               type="button"
               onClick={() => navigate('requests')}
-              className="text-xs font-semibold text-blue-700 hover:underline dark:text-blue-400"
+              className="text-[11px] font-semibold text-blue-700 hover:underline dark:text-blue-400"
             >
               عرض الكل
             </button>
           </div>
           {recentRequests.length === 0 ? (
-            <div className="py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+            <div className="py-5 text-center text-xs text-slate-500 dark:text-slate-400">
               لا توجد طلبات شراء مسجلة بعد.
             </div>
           ) : (
             <div className="divide-y divide-slate-100 dark:divide-slate-800">
               {recentRequests.map(r => (
-                <div key={r.id} className="flex items-center justify-between gap-3 py-3 text-xs">
+                <div key={r.id} className="flex items-center justify-between gap-2.5 py-2 text-xs">
                   <div className="min-w-0">
                     <p className="truncate font-semibold text-slate-900 dark:text-slate-100">{r.title}</p>
                     <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
@@ -475,7 +483,7 @@ export const DashboardPage: React.FC = () => {
                     </p>
                   </div>
                   <span
-                    className={`shrink-0 font-semibold ${
+                    className={`shrink-0 text-[11px] font-semibold ${
                       r.status === 'تمت الترسية'
                         ? 'text-emerald-700 dark:text-emerald-400'
                         : 'text-amber-700 dark:text-amber-400'
@@ -489,19 +497,19 @@ export const DashboardPage: React.FC = () => {
           )}
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">أحدث عروض الأسعار</h2>
+        <div className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+            <h2 className="text-xs font-bold text-slate-900 dark:text-slate-100">أحدث عروض الأسعار</h2>
             <button
               type="button"
               onClick={() => navigate('archive')}
-              className="text-xs font-semibold text-blue-700 hover:underline dark:text-blue-400"
+              className="text-[11px] font-semibold text-blue-700 hover:underline dark:text-blue-400"
             >
               الأرشيف
             </button>
           </div>
           {recentQuotes.length === 0 ? (
-            <div className="py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+            <div className="py-5 text-center text-xs text-slate-500 dark:text-slate-400">
               لا توجد عروض أسعار مسجلة بعد.
             </div>
           ) : (
@@ -509,7 +517,7 @@ export const DashboardPage: React.FC = () => {
               {recentQuotes.map(q => {
                 const totalVal = q.totals?.total ?? totals(q.items || [], q.discount, q.tax).total;
                 return (
-                  <div key={q.id} className="flex items-center justify-between gap-3 py-3 text-xs">
+                  <div key={q.id} className="flex items-center justify-between gap-2.5 py-2 text-xs">
                     <div className="min-w-0">
                       <p className="truncate font-semibold text-slate-900 dark:text-slate-100">
                         {q.supplier || 'مورد غير محدد'}
@@ -525,7 +533,7 @@ export const DashboardPage: React.FC = () => {
                         {fmt(totalVal)} {currencyLabel(q.currency)}
                       </p>
                       {q.awarded && (
-                        <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">مرّسى</p>
+                        <p className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">مرّسى</p>
                       )}
                     </div>
                   </div>

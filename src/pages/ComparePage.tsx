@@ -341,53 +341,53 @@ export const ComparePage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">مقارنة الأسعار والترسية</h1>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+    <div className="space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+          <h1 className="text-lg font-bold text-slate-900 dark:text-slate-100">مقارنة الأسعار والترسية</h1>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
             قارن حتى 5 عروض أسعار بالعملة الموحدة مع إبراز أقل سعر لكل بند وأقل إجمالي
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs">
           <button
             type="button"
             onClick={() => setFxOpen(o => !o)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 whitespace-nowrap shrink-0"
           >
             <CreditCard className="h-3.5 w-3.5" />
             العملة المرجعية ({currencyLabel(fxBase)})
           </button>
-          <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 dark:border-slate-700 dark:bg-slate-900">
+          <div className="inline-flex rounded-md border border-slate-200 bg-white p-0.5 dark:border-slate-700 dark:bg-slate-900">
             <button
               type="button"
               onClick={() => setViewMode('matrix')}
-              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 font-semibold ${
+              className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold whitespace-nowrap shrink-0 ${
                 viewMode === 'matrix'
                   ? 'bg-blue-700 text-white'
                   : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
             >
-              <Columns className="h-3.5 w-3.5" />
+              <Columns className="h-3 w-3" />
               مصفوفة الأصناف
             </button>
             <button
               type="button"
               onClick={() => setViewMode('cards')}
-              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 font-semibold ${
+              className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold whitespace-nowrap shrink-0 ${
                 viewMode === 'cards'
                   ? 'bg-blue-700 text-white'
                   : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
             >
-              <LayoutGrid className="h-3.5 w-3.5" />
+              <LayoutGrid className="h-3 w-3" />
               بطاقات
             </button>
           </div>
           <button
             type="button"
             onClick={handlePrintComparison}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 whitespace-nowrap shrink-0"
           >
             <Printer className="h-3.5 w-3.5" />
             طباعة المقارنة
@@ -397,8 +397,8 @@ export const ComparePage: React.FC = () => {
 
       {/* Collapsible FX Calculator */}
       {fxOpen && (
-        <section className="rounded-xl border border-slate-200 bg-white p-4 text-xs dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-100 pb-3 dark:border-slate-800">
+        <section className="rounded-lg border border-slate-200 bg-white p-3 text-xs dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-100 pb-2 dark:border-slate-800">
             <div>
               <h2 className="font-bold text-slate-900 dark:text-slate-100">أسعار الصرف المرجعية للمقارنة (مقابل 1 USD)</h2>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -410,7 +410,7 @@ export const ComparePage: React.FC = () => {
               <select
                 value={fxBase}
                 onChange={e => setFxBase(e.target.value)}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               >
                 {ALL_CURRENCIES.map(c => (
                   <option key={c} value={c}>
@@ -421,18 +421,18 @@ export const ComparePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => void handleSaveFx()}
-                className="inline-flex items-center gap-1 rounded-lg bg-blue-700 px-3 py-1.5 font-semibold text-white hover:bg-blue-800"
+                className="inline-flex items-center gap-1 rounded-md bg-blue-700 px-2.5 py-1 font-semibold text-white hover:bg-blue-800 whitespace-nowrap shrink-0"
               >
-                <Save className="h-3.5 w-3.5" />
+                <Save className="h-3 w-3" />
                 حفظ الصرف
               </button>
             </div>
           </div>
 
-          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9">
+          <div className="mt-2.5 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-9">
             {ALL_CURRENCIES.map(code => (
               <div key={code}>
-                <label className="mb-1 block font-mono-num text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+                <label className="mb-0.5 block font-mono-num text-[10px] font-semibold text-slate-600 dark:text-slate-400">
                   1 {code} = USD
                 </label>
                 <input
@@ -442,7 +442,7 @@ export const ComparePage: React.FC = () => {
                   disabled={code === 'USD'}
                   value={fxRates[code] ?? ''}
                   onChange={e => setFxRates(prev => ({ ...prev, [code]: Number(e.target.value) }))}
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 font-mono-num outline-none focus:border-blue-600 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="w-full rounded-md border border-slate-200 bg-slate-50 px-2 py-1 font-mono-num outline-none focus:border-blue-600 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 />
               </div>
             ))}
@@ -451,13 +451,13 @@ export const ComparePage: React.FC = () => {
       )}
 
       {/* RFQ Selector + Quote Chips */}
-      <section className="rounded-xl border border-slate-200 bg-white p-4 text-xs dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-wrap items-center gap-3">
+      <section className="rounded-lg border border-slate-200 bg-white p-3 text-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-wrap items-center gap-2.5">
           <label className="font-semibold text-slate-700 dark:text-slate-300">تصفية حسب طلب الشراء:</label>
           <select
             value={rfqFilter}
             onChange={e => setRfqFilter(e.target.value)}
-            className="min-w-[240px] rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono-num outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            className="min-w-[200px] rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono-num outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           >
             <option value="">كل العروض ({db.quotes.length})</option>
             {rfqs.map(r => (
@@ -468,7 +468,7 @@ export const ComparePage: React.FC = () => {
           </select>
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-2 flex flex-wrap gap-1.5">
           {candidateQuotes.length === 0 ? (
             <p className="text-slate-500 dark:text-slate-400">لا توجد عروض أسعار لهذا الاختيار.</p>
           ) : (
@@ -479,13 +479,13 @@ export const ComparePage: React.FC = () => {
                   key={q.id}
                   type="button"
                   onClick={() => toggleQuoteSelection(q.id)}
-                  className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                     active
                       ? 'border-blue-600 bg-blue-50 text-blue-800 dark:border-blue-500 dark:bg-blue-950/40 dark:text-blue-300'
                       : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
                   }`}
                 >
-                  {active && <Check className="h-3.5 w-3.5" />}
+                  {active && <Check className="h-3 w-3" />}
                   <span className="font-mono-num">{q.no}</span>
                   <span>·</span>
                   <span>{q.supplier}</span>
@@ -501,20 +501,20 @@ export const ComparePage: React.FC = () => {
 
       {/* Comparison Matrix or Card View */}
       {selectedQuotes.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white py-14 text-center text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+        <div className="rounded-lg border border-dashed border-slate-300 bg-white px-4 py-6 text-center text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
           اختر عرض سعر واحد على الأقل من الشريط أعلاه لعرض جدول المقارنة.
         </div>
       ) : viewMode === 'matrix' ? (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-          <table className="w-full min-w-[760px] text-right text-xs">
+        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+          <table className="w-full min-w-[720px] text-right text-xs">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-800/60">
-                <th className="p-4 font-bold text-slate-700 dark:text-slate-200">البند / المواصفة</th>
-                <th className="w-20 p-4 font-bold text-slate-700 dark:text-slate-200">الوحدة</th>
+                <th className="p-2.5 font-bold text-slate-700 dark:text-slate-200">البند / المواصفة</th>
+                <th className="w-16 p-2.5 font-bold text-slate-700 dark:text-slate-200">الوحدة</th>
                 {selectedQuotes.map(q => {
                   const isBestTotal = q.id === lowestTotalQuoteId && selectedQuotes.length > 1;
                   return (
-                    <th key={q.id} className="min-w-[180px] p-4 align-top">
+                    <th key={q.id} className="min-w-[160px] p-2.5 align-top">
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <p className="font-bold text-slate-900 dark:text-slate-100">{q.supplier}</p>
@@ -523,7 +523,7 @@ export const ComparePage: React.FC = () => {
                           </p>
                         </div>
                         {isBestTotal && (
-                          <span className="font-semibold text-emerald-700 dark:text-emerald-400">أقل إجمالي</span>
+                          <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">أقل إجمالي</span>
                         )}
                       </div>
                     </th>
@@ -535,13 +535,13 @@ export const ComparePage: React.FC = () => {
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {matrixRows.map(row => (
                 <tr key={row.key} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/30">
-                  <td className="p-3.5 font-medium text-slate-900 dark:text-slate-100">{row.desc}</td>
-                  <td className="p-3.5 text-slate-500 dark:text-slate-400">{row.unit}</td>
+                  <td className="p-2.5 font-medium text-slate-900 dark:text-slate-100">{row.desc}</td>
+                  <td className="p-2.5 text-slate-500 dark:text-slate-400">{row.unit}</td>
                   {selectedQuotes.map(q => {
                     const cell = row.cells[q.id];
                     if (!cell) {
                       return (
-                        <td key={q.id} className="p-3.5 text-slate-400">
+                        <td key={q.id} className="p-2.5 text-slate-400">
                           غير مسعّر
                         </td>
                       );
@@ -553,7 +553,7 @@ export const ComparePage: React.FC = () => {
                     return (
                       <td
                         key={q.id}
-                        className={`p-3.5 ${
+                        className={`p-2.5 ${
                           isLowestCell ? 'bg-emerald-50/70 dark:bg-emerald-950/25' : ''
                         }`}
                       >
@@ -577,7 +577,7 @@ export const ComparePage: React.FC = () => {
 
               {/* Totals Row */}
               <tr className="border-t-2 border-slate-200 bg-slate-50/80 dark:border-slate-700 dark:bg-slate-800/50">
-                <td colSpan={2} className="p-4 font-bold text-slate-900 dark:text-slate-100">
+                <td colSpan={2} className="p-2.5 font-bold text-slate-900 dark:text-slate-100">
                   الإجمالي النهائي الموحّد والترسية
                 </td>
                 {selectedQuotes.map(q => {
@@ -586,7 +586,7 @@ export const ComparePage: React.FC = () => {
                   const isBestTotal = q.id === lowestTotalQuoteId && selectedQuotes.length > 1;
                   const hasPO = (db.purchaseOrders || []).some(p => p.quoteId === q.id);
                   return (
-                    <td key={q.id} className="p-4 align-top">
+                    <td key={q.id} className="p-2.5 align-top">
                       <p
                         className={`font-mono-num text-sm font-bold ${
                           isBestTotal
@@ -601,25 +601,25 @@ export const ComparePage: React.FC = () => {
                           ({fmt(orig)} {currencyLabel(q.currency)})
                         </p>
                       )}
-                      <div className="mt-3 flex flex-wrap gap-1.5">
+                      <div className="mt-2 flex flex-wrap gap-1.5">
                         <button
                           type="button"
                           onClick={() => void handleAwardToggle(q)}
-                          className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold ${
+                          className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold whitespace-nowrap shrink-0 ${
                             q.awarded
                               ? 'bg-emerald-700 text-white hover:bg-emerald-800'
                               : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
                           }`}
                         >
-                          <Award className="h-3.5 w-3.5" />
+                          <Award className="h-3 w-3" />
                           {q.awarded ? 'مرّسى' : 'ترسية'}
                         </button>
                         <button
                           type="button"
                           onClick={() => void handleIssuePO(q)}
-                          className="inline-flex items-center gap-1 rounded-lg bg-blue-700 px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-blue-800"
+                          className="inline-flex items-center gap-1 rounded-md bg-blue-700 px-2 py-1 text-[11px] font-semibold text-white hover:bg-blue-800 whitespace-nowrap shrink-0"
                         >
-                          <Receipt className="h-3.5 w-3.5" />
+                          <Receipt className="h-3 w-3" />
                           {hasPO ? 'عرض PO' : 'إصدار PO'}
                         </button>
                       </div>
@@ -631,7 +631,7 @@ export const ComparePage: React.FC = () => {
           </table>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
           {selectedQuotes.map(q => {
             const conv = getConvertedTotal(q);
             const orig = q.totals?.total ?? totals(q.items || [], q.discount, q.tax).total;
@@ -640,7 +640,7 @@ export const ComparePage: React.FC = () => {
             return (
               <div
                 key={q.id}
-                className={`flex flex-col justify-between rounded-xl border p-5 ${
+                className={`flex flex-col justify-between rounded-lg border p-3.5 ${
                   q.awarded
                     ? 'border-emerald-500 bg-emerald-50/30 dark:border-emerald-700 dark:bg-emerald-950/15'
                     : isBestTotal
@@ -651,17 +651,17 @@ export const ComparePage: React.FC = () => {
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">{q.supplier}</h3>
+                      <h3 className="text-xs font-bold text-slate-900 dark:text-slate-100">{q.supplier}</h3>
                       <p className="mt-0.5 font-mono-num text-[11px] text-slate-500 dark:text-slate-400">
                         {q.no} · {q.date}
                       </p>
                     </div>
                     {isBestTotal && (
-                      <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">الأقل سعراً</span>
+                      <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">الأقل سعراً</span>
                     )}
                   </div>
 
-                  <div className="mt-4 space-y-1.5 border-y border-slate-100 py-3 text-xs dark:border-slate-800">
+                  <div className="mt-2.5 space-y-1 border-y border-slate-100 py-2 text-[11px] dark:border-slate-800">
                     <div className="flex justify-between">
                       <span className="text-slate-500 dark:text-slate-400">التسليم</span>
                       <span className="font-medium">{q.delivery || '—'}</span>
@@ -676,7 +676,7 @@ export const ComparePage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="mt-3 space-y-1 text-xs">
+                  <div className="mt-2 space-y-1 text-[11px]">
                     {(q.items || []).map((it, i) => (
                       <div key={i} className="flex justify-between gap-2">
                         <span className="truncate text-slate-700 dark:text-slate-300">
@@ -690,24 +690,24 @@ export const ComparePage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="mt-4 border-t border-slate-100 pt-4 dark:border-slate-800">
+                <div className="mt-2.5 border-t border-slate-100 pt-2.5 dark:border-slate-800">
                   <div className="flex items-baseline justify-between">
-                    <span className="text-xs text-slate-500 dark:text-slate-400">الإجمالي الموحّد</span>
-                    <span className="font-mono-num text-base font-bold text-blue-700 dark:text-blue-400">
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">الإجمالي الموحّد</span>
+                    <span className="font-mono-num text-sm font-bold text-blue-700 dark:text-blue-400">
                       {fmt(conv)} {currencyLabel(fxBase)}
                     </span>
                   </div>
                   {q.currency !== fxBase && (
-                    <p className="text-left font-mono-num text-[11px] text-slate-400">
+                    <p className="text-left font-mono-num text-[10px] text-slate-400">
                       ({fmt(orig)} {currencyLabel(q.currency)})
                     </p>
                   )}
 
-                  <div className="mt-3 flex gap-2 text-xs">
+                  <div className="mt-2 flex gap-1.5 text-[11px]">
                     <button
                       type="button"
                       onClick={() => void handleAwardToggle(q)}
-                      className={`flex-1 rounded-lg py-2 font-semibold ${
+                      className={`flex-1 rounded-md py-1.5 font-semibold whitespace-nowrap shrink-0 ${
                         q.awarded
                           ? 'bg-emerald-700 text-white'
                           : 'border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
@@ -718,7 +718,7 @@ export const ComparePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => void handleIssuePO(q)}
-                      className="flex-1 rounded-lg bg-blue-700 py-2 font-semibold text-white hover:bg-blue-800"
+                      className="flex-1 rounded-md bg-blue-700 py-1.5 font-semibold text-white hover:bg-blue-800 whitespace-nowrap shrink-0"
                     >
                       {hasPO ? 'عرض PO' : 'إصدار أمر شراء'}
                     </button>

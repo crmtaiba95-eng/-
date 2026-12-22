@@ -74,11 +74,11 @@ export const ArchivePage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">أرشيف عروض الأسعار والنسخ الاحتياطي</h1>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+    <div className="space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-baseline gap-2.5">
+          <h1 className="text-lg font-bold text-slate-900 dark:text-slate-100">أرشيف عروض الأسعار والنسخ الاحتياطي</h1>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
             استعراض وطباعة جميع العروض وتصدير أو استيراد النسخ الاحتياطية المشفرة
           </p>
         </div>
@@ -87,12 +87,12 @@ export const ArchivePage: React.FC = () => {
           <button
             type="button"
             onClick={() => void exportEncryptedBackup()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
           >
             <Download className="h-3.5 w-3.5" />
             تصدير نسخة مشفرة
           </button>
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 font-semibold text-white hover:bg-slate-800 dark:bg-slate-700">
+          <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-slate-900 px-3 py-1.5 font-semibold text-white hover:bg-slate-800 dark:bg-slate-700">
             <Upload className="h-3.5 w-3.5" />
             استيراد نسخة احتياطية
             <input
@@ -110,21 +110,21 @@ export const ArchivePage: React.FC = () => {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-xs dark:border-slate-800 dark:bg-slate-900">
-        <div className="relative min-w-[220px] flex-1">
-          <Search className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+      <div className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white p-2.5 text-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="relative min-w-[200px] flex-1">
+          <Search className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
           <input
             type="search"
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="بحث برقم العرض أو المورد أو RFQ..."
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-3 pr-9 outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800"
+            className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-2.5 pr-8 outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800"
           />
         </div>
         <select
           value={statusFilter}
           onChange={e => setStatusFilter(e.target.value as 'all' | 'awarded' | 'pending')}
-          className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 outline-none dark:border-slate-700 dark:bg-slate-800"
+          className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 outline-none dark:border-slate-700 dark:bg-slate-800"
         >
           <option value="all">جميع العروض ({db.quotes.length})</option>
           <option value="awarded">مرّساة فقط</option>
@@ -134,18 +134,18 @@ export const ArchivePage: React.FC = () => {
 
       {/* List */}
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white py-14 text-center text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-900">
+        <div className="rounded-lg border border-dashed border-slate-300 bg-white py-6 text-center text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-900">
           لا توجد عروض مطابقة في الأرشيف.
         </div>
       ) : (
-        <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+        <div className="divide-y divide-slate-100 rounded-lg border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
           {filtered.map(q => {
             const t = q.totals?.total ?? totals(q.items || [], q.discount, q.tax).total;
             const expired = !q.awarded && isQuoteExpired(q);
             const po = (db.purchaseOrders || []).find(p => p.quoteId === q.id);
 
             return (
-              <div key={q.id} className="flex flex-wrap items-center justify-between gap-4 p-4 text-xs">
+              <div key={q.id} className="flex flex-wrap items-center justify-between gap-3 p-3 text-xs">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono-num font-bold text-blue-700 dark:text-blue-400">{q.no}</span>
@@ -181,17 +181,17 @@ export const ArchivePage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="ml-2 font-mono-num text-sm font-bold text-slate-900 dark:text-slate-100">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="ml-1.5 font-mono-num text-xs font-bold text-slate-900 dark:text-slate-100">
                     {fmt(t)} {currencyLabel(q.currency)}
                   </span>
 
                   <button
                     type="button"
                     onClick={() => navigate('quote', { quoteId: q.id })}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 font-semibold hover:bg-slate-50 dark:border-slate-700"
+                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-semibold hover:bg-slate-50 dark:border-slate-700"
                   >
-                    <Edit3 className="h-3.5 w-3.5" />
+                    <Edit3 className="h-3 w-3" />
                     فتح / تعديل
                   </button>
 
@@ -199,16 +199,16 @@ export const ArchivePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => navigate('orders', { searchQuery: po.poNumber })}
-                      className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-2.5 py-1.5 font-semibold text-white"
+                      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-emerald-700 px-2 py-1 text-[11px] font-semibold text-white"
                     >
-                      <Receipt className="h-3.5 w-3.5" />
+                      <Receipt className="h-3 w-3" />
                       {po.poNumber}
                     </button>
                   ) : (
                     <button
                       type="button"
                       onClick={() => navigate('compare', { compareRfq: q.rfq || '' })}
-                      className="inline-flex items-center gap-1 rounded-lg bg-blue-700 px-2.5 py-1.5 font-semibold text-white hover:bg-blue-800"
+                      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-blue-700 px-2 py-1 text-[11px] font-semibold text-white hover:bg-blue-800"
                     >
                       مقارنة وترسية
                     </button>
@@ -217,9 +217,9 @@ export const ArchivePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => void handlePrint(q)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 font-semibold hover:bg-slate-50 dark:border-slate-700"
+                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-semibold hover:bg-slate-50 dark:border-slate-700"
                   >
-                    <Printer className="h-3.5 w-3.5" />
+                    <Printer className="h-3 w-3" />
                     PDF
                   </button>
 
@@ -227,9 +227,9 @@ export const ArchivePage: React.FC = () => {
                     type="button"
                     onClick={() => void handleDelete(q)}
                     aria-label="حذف العرض"
-                    className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40"
+                    className="rounded-lg p-1 text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40"
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>

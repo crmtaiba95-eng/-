@@ -177,9 +177,9 @@ export const GlobalSearch: React.FC = () => {
         role="dialog"
         aria-modal="true"
         aria-label="البحث الشامل"
-        className="flex max-h-[75vh] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+        className="flex max-h-[70vh] w-full max-w-lg flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
       >
-        <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
+        <div className="flex items-center gap-2.5 border-b border-slate-200 px-3.5 py-2.5 dark:border-slate-800">
           <Search className="h-4 w-4 shrink-0 text-blue-600" />
           <input
             ref={inputRef}
@@ -202,33 +202,33 @@ export const GlobalSearch: React.FC = () => {
               }
             }}
             placeholder="ابحث عن مورد، طلب، عرض، أمر شراء، فاتورة، أو صنف..."
-            className="w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-slate-100"
+            className="w-full bg-transparent text-xs text-slate-900 outline-none placeholder:text-slate-400 dark:text-slate-100"
           />
         </div>
 
-        <div className="flex-1 overflow-y-auto p-2">
+        <div className="flex-1 overflow-y-auto p-1.5">
           {query.trim().length < 2 ? (
-            <p className="py-8 text-center text-xs text-slate-400">اكتب حرفين على الأقل لبدء البحث الشامل</p>
+            <p className="py-5 text-center text-xs text-slate-400">اكتب حرفين على الأقل لبدء البحث الشامل</p>
           ) : results.length === 0 ? (
-            <p className="py-8 text-center text-xs text-slate-400">لا توجد نتائج مطابقة لـ «{query}»</p>
+            <p className="py-5 text-center text-xs text-slate-400">لا توجد نتائج مطابقة لـ «{query}»</p>
           ) : (
             results.map((entry, idx) => (
               <button
                 key={`${entry.page}-${entry.id}`}
                 type="button"
                 onClick={() => openResult(entry)}
-                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-right transition-colors ${
+                className={`flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-right transition-colors ${
                   idx === selectedIdx
                     ? 'bg-blue-50 text-slate-900 dark:bg-blue-950/60 dark:text-slate-100'
                     : 'text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/70'
                 }`}
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-blue-700 dark:bg-slate-800 dark:text-blue-400">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-slate-100 text-blue-700 dark:bg-slate-800 dark:text-blue-400">
                   {iconForPage(entry.page)}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold">{entry.title}</span>
-                  <span className="block truncate text-xs text-slate-500 dark:text-slate-400">
+                  <span className="block truncate text-xs font-semibold">{entry.title}</span>
+                  <span className="block truncate text-[11px] text-slate-500 dark:text-slate-400">
                     {entry.type} · {entry.detail}
                   </span>
                 </span>
@@ -237,7 +237,7 @@ export const GlobalSearch: React.FC = () => {
           )}
         </div>
 
-        <div className="flex items-center gap-4 border-t border-slate-200 bg-slate-50 px-4 py-2 text-[11px] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+        <div className="flex items-center gap-4 border-t border-slate-200 bg-slate-50 px-3.5 py-1.5 text-[11px] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
           <span>↑↓ للتنقل</span>
           <span>Enter للفتح</span>
           <span>Esc للإغلاق</span>

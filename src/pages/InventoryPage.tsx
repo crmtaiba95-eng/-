@@ -781,40 +781,40 @@ export const InventoryPage: React.FC = () => {
     t === 'opening' ? 'افتتاحي' : t === 'receipt' ? 'استلام' : t === 'issue' ? 'صرف' : 'تسوية جرد';
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">إدارة المخزون والمستودعات</h1>
-        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+    <div className="space-y-3.5">
+      <div className="flex flex-wrap items-baseline gap-2.5">
+        <h1 className="text-lg font-bold text-slate-900 dark:text-slate-100">إدارة المخزون والمستودعات</h1>
+        <p className="text-[11px] text-slate-500 dark:text-slate-400">
           الأرصدة الحالية، الاستلام من أوامر الشراء، أذونات الصرف، سجل الحركة، والجرد الدوري
         </p>
       </div>
 
       {/* 4 KPIs */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs text-slate-500 dark:text-slate-400">الأصناف المخزنية</p>
-          <p className="mt-1 font-mono-num text-2xl font-bold text-slate-900 dark:text-slate-100">{items.length}</p>
+      <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+        <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">الأصناف المخزنية</p>
+          <p className="mt-0.5 font-mono-num text-xl font-bold text-slate-900 dark:text-slate-100">{items.length}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs text-slate-500 dark:text-slate-400">إجمالي الوحدات المتوفرة</p>
-          <p className="mt-1 font-mono-num text-2xl font-bold text-slate-900 dark:text-slate-100">{fmt(totalUnits)}</p>
+        <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">إجمالي الوحدات المتوفرة</p>
+          <p className="mt-0.5 font-mono-num text-xl font-bold text-slate-900 dark:text-slate-100">{fmt(totalUnits)}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs text-slate-500 dark:text-slate-400">وصلت للحد الأدنى</p>
-          <p className="mt-1 font-mono-num text-2xl font-bold text-amber-700 dark:text-amber-400">
+        <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">وصلت للحد الأدنى</p>
+          <p className="mt-0.5 font-mono-num text-xl font-bold text-amber-700 dark:text-amber-400">
             {lowItems.length}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs text-slate-500 dark:text-slate-400">حركات الشهر الحالي</p>
-          <p className="mt-1 font-mono-num text-2xl font-bold text-blue-700 dark:text-blue-400">
+        <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">حركات الشهر الحالي</p>
+          <p className="mt-0.5 font-mono-num text-xl font-bold text-blue-700 dark:text-blue-400">
             {monthMovementsCount}
           </p>
         </div>
       </div>
 
       {/* 5 Tabs */}
-      <div className="flex flex-wrap gap-1.5 border-b border-slate-200 pb-2 text-xs dark:border-slate-800">
+      <div className="flex flex-wrap gap-1 border-b border-slate-200 pb-1.5 text-xs dark:border-slate-800">
         {(
           [
             { id: 'stock', label: 'الأرصدة والأصناف', icon: Package },
@@ -831,7 +831,7 @@ export const InventoryPage: React.FC = () => {
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 font-semibold transition-colors ${
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
                 active
                   ? 'bg-blue-700 text-white'
                   : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
@@ -846,11 +846,11 @@ export const InventoryPage: React.FC = () => {
 
       {/* TAB 1: STOCK */}
       {tab === 'stock' && (
-        <div className="space-y-6">
+        <div className="space-y-3.5">
           {/* Low-stock consolidated PR creator */}
           {lowItems.length > 0 && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs dark:border-amber-900/50 dark:bg-amber-950/20">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-xs dark:border-amber-900/50 dark:bg-amber-950/20">
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
                 <div className="flex items-center gap-2 font-bold text-amber-900 dark:text-amber-300">
                   <AlertTriangle className="h-4 w-4" />
                   <span>أصناف منخفضة الرصيد ({lowItems.length}) — حدد لإنشاء طلب شراء تعويضي موحّد</span>
@@ -858,16 +858,16 @@ export const InventoryPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => void handleCreateRestockPR()}
-                  className="rounded-lg bg-amber-700 px-3 py-1.5 font-semibold text-white hover:bg-amber-800"
+                  className="shrink-0 whitespace-nowrap rounded-lg bg-amber-700 px-3 py-1 font-semibold text-white hover:bg-amber-800"
                 >
                   إنشاء طلب شراء موحّد ({restockIds.length})
                 </button>
               </div>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-2 flex flex-wrap gap-1.5">
                 {lowItems.map(i => (
                   <label
                     key={i.id}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-amber-200 bg-white px-2.5 py-1 dark:border-amber-800 dark:bg-slate-900"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-amber-200 bg-white px-2 py-0.5 dark:border-amber-800 dark:bg-slate-900"
                   >
                     <input
                       type="checkbox"
@@ -891,7 +891,7 @@ export const InventoryPage: React.FC = () => {
           {/* Opening Stock Form */}
           <form
             onSubmit={handleAddOpening}
-            className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 text-xs sm:grid-cols-5 dark:border-slate-800 dark:bg-slate-900"
+            className="grid grid-cols-1 gap-2.5 rounded-lg border border-slate-200 bg-white p-3 text-xs sm:grid-cols-5 dark:border-slate-800 dark:bg-slate-900"
           >
             <div className="sm:col-span-2">
               <label className="mb-1 block font-semibold text-slate-700 dark:text-slate-300">
@@ -902,7 +902,7 @@ export const InventoryPage: React.FC = () => {
                 value={openName}
                 onChange={e => setOpenName(e.target.value)}
                 placeholder="اسم الصنف..."
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800"
+                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800"
               />
             </div>
             <div>
@@ -911,7 +911,7 @@ export const InventoryPage: React.FC = () => {
                 type="text"
                 value={openUnit}
                 onChange={e => setOpenUnit(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800"
+                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800"
               />
             </div>
             <div>
@@ -925,7 +925,7 @@ export const InventoryPage: React.FC = () => {
                   value={openQty}
                   onChange={e => setOpenQty(Number(e.target.value))}
                   placeholder="الكمية"
-                  className="w-1/2 rounded-lg border border-slate-200 bg-slate-50 px-2 py-2 font-mono-num dark:border-slate-700 dark:bg-slate-800"
+                  className="w-1/2 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 font-mono-num dark:border-slate-700 dark:bg-slate-800"
                 />
                 <input
                   type="number"
@@ -935,14 +935,14 @@ export const InventoryPage: React.FC = () => {
                   value={openMin}
                   onChange={e => setOpenMin(Number(e.target.value))}
                   placeholder="الحد"
-                  className="w-1/2 rounded-lg border border-slate-200 bg-slate-50 px-2 py-2 font-mono-num dark:border-slate-700 dark:bg-slate-800"
+                  className="w-1/2 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 font-mono-num dark:border-slate-700 dark:bg-slate-800"
                 />
               </div>
             </div>
             <div className="flex items-end">
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-1 rounded-lg bg-blue-700 px-3 py-2 font-semibold text-white hover:bg-blue-800"
+                className="inline-flex w-full items-center justify-center gap-1 rounded-lg bg-blue-700 px-3 py-1.5 font-semibold text-white hover:bg-blue-800"
               >
                 <Plus className="h-3.5 w-3.5" />
                 تسجيل الرصيد
@@ -951,33 +951,33 @@ export const InventoryPage: React.FC = () => {
           </form>
 
           {/* Read-only Stock Table with Explicit Edit Action */}
-          <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-              <div className="relative w-64">
-                <Search className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+          <div className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="relative w-56">
+                <Search className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
                 <input
                   type="search"
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                   placeholder="بحث في أصناف المخزون..."
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-3 pr-8 text-xs outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-2.5 pr-8 text-xs outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800"
                 />
               </div>
             </div>
 
             {filteredStock.length === 0 ? (
-              <p className="py-10 text-center text-xs text-slate-500">لا توجد أصناف مخزنية مسجلة.</p>
+              <p className="py-5 text-center text-xs text-slate-500">لا توجد أصناف مخزنية مسجلة.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-right text-xs">
                   <thead>
                     <tr className="border-b border-slate-200 text-[11px] text-slate-500 dark:border-slate-800">
-                      <th className="pb-2">الصنف</th>
-                      <th className="w-24 pb-2">الوحدة</th>
-                      <th className="w-28 pb-2">الرصيد المتاح</th>
-                      <th className="w-28 pb-2">الحد الأدنى</th>
-                      <th className="w-28 pb-2">الحالة</th>
-                      <th className="w-20 pb-2">تعديل</th>
+                      <th className="pb-1.5">الصنف</th>
+                      <th className="w-24 pb-1.5">الوحدة</th>
+                      <th className="w-28 pb-1.5">الرصيد المتاح</th>
+                      <th className="w-28 pb-1.5">الحد الأدنى</th>
+                      <th className="w-28 pb-1.5">الحالة</th>
+                      <th className="w-20 pb-1.5">تعديل</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -985,18 +985,18 @@ export const InventoryPage: React.FC = () => {
                       const low = isInventoryLowStock(i);
                       return (
                         <tr key={i.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
-                          <td className="py-2.5 font-semibold text-slate-900 dark:text-slate-100">{i.name}</td>
-                          <td className="py-2.5 text-slate-500">{i.unit}</td>
-                          <td className="py-2.5 font-mono-num font-bold text-slate-900 dark:text-slate-100">
+                          <td className="py-1.5 font-semibold text-slate-900 dark:text-slate-100">{i.name}</td>
+                          <td className="py-1.5 text-slate-500">{i.unit}</td>
+                          <td className="py-1.5 font-mono-num font-bold text-slate-900 dark:text-slate-100">
                             {fmt(i.stock)}
                           </td>
-                          <td className="py-2.5 font-mono-num text-slate-600 dark:text-slate-400">{i.minStock}</td>
-                          <td className="py-2.5">
+                          <td className="py-1.5 font-mono-num text-slate-600 dark:text-slate-400">{i.minStock}</td>
+                          <td className="py-1.5">
                             <span className={`font-semibold ${low ? 'text-red-600 dark:text-red-400' : 'text-emerald-700 dark:text-emerald-400'}`}>
                               {i.stock <= 0 ? 'نفد' : low ? 'منخفض' : 'متوفر'}
                             </span>
                           </td>
-                          <td className="py-2.5">
+                          <td className="py-1.5">
                             <button
                               type="button"
                               onClick={() => {
@@ -1004,7 +1004,7 @@ export const InventoryPage: React.FC = () => {
                                 setEditName(i.name);
                                 setEditMinStock(i.minStock);
                               }}
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-0.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                             >
                               <Edit3 className="h-3 w-3" />
                               تعديل
@@ -1023,21 +1023,21 @@ export const InventoryPage: React.FC = () => {
 
       {/* TAB 2: RECEIVE */}
       {tab === 'receive' && (
-        <div className="space-y-6">
+        <div className="space-y-3.5">
           <form
             onSubmit={handleConfirmReceive}
-            className="rounded-xl border border-slate-200 bg-white p-5 text-xs dark:border-slate-800 dark:bg-slate-900"
+            className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs dark:border-slate-800 dark:bg-slate-900"
           >
-            <h2 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
+            <h2 className="mb-3 border-b border-slate-100 pb-1.5 text-xs font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
               استلام مواد من أمر شراء معتمد
             </h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
               <div>
                 <label className="mb-1 block font-semibold text-slate-700 dark:text-slate-300">أمر الشراء</label>
                 <select
                   value={recvPoId}
                   onChange={e => setRecvPoId(e.target.value)}
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800"
                 >
                   <option value="">اختر أمر شراء معتمد...</option>
                   {receivablePOs.map(po => (
@@ -1054,13 +1054,13 @@ export const InventoryPage: React.FC = () => {
                   dir="ltr"
                   value={recvDate}
                   onChange={e => setRecvDate(e.target.value)}
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono-num dark:border-slate-700 dark:bg-slate-800"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono-num dark:border-slate-700 dark:bg-slate-800"
                 />
               </div>
               <div>
                 <label className="mb-1 block font-semibold text-slate-700 dark:text-slate-300">إرفاق صورة إرسالية/فاتورة</label>
-                <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-3 py-2 text-slate-600 hover:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                  <ImagePlus className="h-4 w-4" />
+                <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-2.5 py-1.5 text-slate-600 hover:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                  <ImagePlus className="h-3.5 w-3.5" />
                   <span className="truncate">{recvFileName || 'اختيار صورة...'}</span>
                   <input
                     type="file"
@@ -1073,8 +1073,8 @@ export const InventoryPage: React.FC = () => {
             </div>
 
             {recvImagePreview && (
-              <div className="mt-3 flex items-center gap-3">
-                <img src={safeImg(recvImagePreview)} alt="" className="h-14 w-14 rounded-lg border object-cover" />
+              <div className="mt-2.5 flex items-center gap-2.5">
+                <img src={safeImg(recvImagePreview)} alt="" className="h-12 w-12 rounded-lg border object-cover" />
                 <button
                   type="button"
                   onClick={() => {
@@ -1090,15 +1090,15 @@ export const InventoryPage: React.FC = () => {
             )}
 
             {selectedRecvPO && (
-              <div className="mt-4 space-y-4">
+              <div className="mt-3 space-y-3">
                 <div className="overflow-x-auto">
                   <table className="w-full text-right text-xs">
                     <thead>
                       <tr className="border-b border-slate-200 text-[11px] text-slate-500 dark:border-slate-800">
-                        <th className="pb-2">الصنف</th>
-                        <th className="w-24 pb-2">المطلوب</th>
-                        <th className="w-24 pb-2">المستلم سابقاً</th>
-                        <th className="w-32 pb-2">الكمية المستلمة الآن</th>
+                        <th className="pb-1.5">الصنف</th>
+                        <th className="w-24 pb-1.5">المطلوب</th>
+                        <th className="w-24 pb-1.5">المستلم سابقاً</th>
+                        <th className="w-32 pb-1.5">الكمية المستلمة الآن</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -1106,12 +1106,12 @@ export const InventoryPage: React.FC = () => {
                         const prev = getReceivedQuantity(db, selectedRecvPO, idx);
                         return (
                           <tr key={idx}>
-                            <td className="py-2 font-medium">
+                            <td className="py-1.5 font-medium">
                               {it.desc} ({it.unit})
                             </td>
-                            <td className="py-2 font-mono-num">{it.qty}</td>
-                            <td className="py-2 font-mono-num text-slate-500">{prev}</td>
-                            <td className="py-2">
+                            <td className="py-1.5 font-mono-num">{it.qty}</td>
+                            <td className="py-1.5 font-mono-num text-slate-500">{prev}</td>
+                            <td className="py-1.5">
                               <input
                                 type="number"
                                 min="0"
@@ -1134,7 +1134,7 @@ export const InventoryPage: React.FC = () => {
                 <div className="flex justify-end">
                   <button
                     type="submit"
-                    className="rounded-lg bg-emerald-700 px-5 py-2 font-semibold text-white hover:bg-emerald-800"
+                    className="rounded-lg bg-emerald-700 px-4 py-1.5 font-semibold text-white hover:bg-emerald-800"
                   >
                     تأكيد الاستلام وتحديث المخزون
                   </button>
@@ -1144,14 +1144,14 @@ export const InventoryPage: React.FC = () => {
           </form>
 
           {/* Receipt History */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 text-xs dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="mb-3 text-sm font-bold text-slate-900 dark:text-slate-100">سجل سندات الاستلام</h3>
+          <div className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs dark:border-slate-800 dark:bg-slate-900">
+            <h3 className="mb-2.5 text-xs font-bold text-slate-900 dark:text-slate-100">سجل سندات الاستلام</h3>
             {(db.inventoryReceipts || []).length === 0 ? (
-              <p className="py-6 text-center text-slate-500">لا توجد عمليات استلام مسجلة.</p>
+              <p className="py-4 text-center text-slate-500">لا توجد عمليات استلام مسجلة.</p>
             ) : (
               <div className="divide-y divide-slate-100 dark:divide-slate-800">
                 {db.inventoryReceipts.map(rec => (
-                  <div key={rec.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                  <div key={rec.id} className="flex flex-wrap items-center justify-between gap-2.5 py-2">
                     <div>
                       <p className="font-semibold text-slate-900 dark:text-slate-100">
                         <span className="font-mono-num text-blue-700 dark:text-blue-400">{rec.poNumber}</span> ·{' '}
@@ -1165,7 +1165,7 @@ export const InventoryPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => void handleOpenReceiptInvoice(rec)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200"
+                        className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         عرض الفاتورة
@@ -1181,15 +1181,15 @@ export const InventoryPage: React.FC = () => {
 
       {/* TAB 3: ISSUE */}
       {tab === 'issue' && (
-        <div className="space-y-6">
+        <div className="space-y-3.5">
           <form
             onSubmit={handleCreateIssueVoucher}
-            className="rounded-xl border border-slate-200 bg-white p-5 text-xs dark:border-slate-800 dark:bg-slate-900"
+            className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs dark:border-slate-800 dark:bg-slate-900"
           >
-            <h2 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
+            <h2 className="mb-3 border-b border-slate-100 pb-1.5 text-xs font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
               إصدار إذن صرف وتسليم مواد
             </h2>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-4">
               <div>
                 <label className="mb-1 block font-semibold">التاريخ</label>
                 <input
@@ -1197,7 +1197,7 @@ export const InventoryPage: React.FC = () => {
                   dir="ltr"
                   value={issueDate}
                   onChange={e => setIssueDate(e.target.value)}
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono-num dark:border-slate-700 dark:bg-slate-800"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono-num dark:border-slate-700 dark:bg-slate-800"
                 />
               </div>
               <div>
@@ -1207,7 +1207,7 @@ export const InventoryPage: React.FC = () => {
                   value={issueDept}
                   onChange={e => setIssueDept(e.target.value)}
                   placeholder="الصيانة / الإنتاج..."
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800"
                 />
               </div>
               <div>
@@ -1216,7 +1216,7 @@ export const InventoryPage: React.FC = () => {
                   type="text"
                   value={issueRecipient}
                   onChange={e => setIssueRecipient(e.target.value)}
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800"
                 />
               </div>
               <div>
@@ -1225,12 +1225,12 @@ export const InventoryPage: React.FC = () => {
                   type="text"
                   value={issueReqRef}
                   onChange={e => setIssueReqRef(e.target.value)}
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800"
                 />
               </div>
             </div>
 
-            <div className="mt-4 space-y-2">
+            <div className="mt-3 space-y-1.5">
               {issueLines.map((line, idx) => (
                 <div key={idx} className="flex flex-wrap items-center gap-2">
                   <select
@@ -1238,7 +1238,7 @@ export const InventoryPage: React.FC = () => {
                     onChange={e =>
                       setIssueLines(p => p.map((l, i) => (i === idx ? { ...l, itemId: e.target.value } : l)))
                     }
-                    className="min-w-[240px] flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800"
+                    className="min-w-[220px] flex-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800"
                   >
                     <option value="">اختر الصنف المصروف...</option>
                     {items
@@ -1260,15 +1260,15 @@ export const InventoryPage: React.FC = () => {
                         p.map((l, i) => (i === idx ? { ...l, quantity: Number(e.target.value) } : l))
                       )
                     }
-                    className="w-28 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono-num dark:border-slate-700 dark:bg-slate-800"
+                    className="w-24 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono-num dark:border-slate-700 dark:bg-slate-800"
                   />
                   {issueLines.length > 1 && (
                     <button
                       type="button"
                       onClick={() => setIssueLines(p => p.filter((_, i) => i !== idx))}
-                      className="rounded-lg p-2 text-red-600 hover:bg-red-50"
+                      className="rounded-lg p-1.5 text-red-600 hover:bg-red-50"
                     >
-                      <X className="h-4 w-4" />
+                      <X className="h-3.5 w-3.5" />
                     </button>
                   )}
                 </div>
@@ -1282,10 +1282,10 @@ export const InventoryPage: React.FC = () => {
               </button>
             </div>
 
-            <div className="mt-4 flex justify-end border-t border-slate-100 pt-3 dark:border-slate-800">
+            <div className="mt-3 flex justify-end border-t border-slate-100 pt-2.5 dark:border-slate-800">
               <button
                 type="submit"
-                className="rounded-lg bg-blue-700 px-5 py-2 font-semibold text-white hover:bg-blue-800"
+                className="rounded-lg bg-blue-700 px-4 py-1.5 font-semibold text-white hover:bg-blue-800"
               >
                 اعتماد الصرف وطباعة الإذن
               </button>
@@ -1293,14 +1293,14 @@ export const InventoryPage: React.FC = () => {
           </form>
 
           {/* Voucher History */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 text-xs dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="mb-3 text-sm font-bold text-slate-900 dark:text-slate-100">سجل أذونات التسليم</h3>
+          <div className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs dark:border-slate-800 dark:bg-slate-900">
+            <h3 className="mb-2.5 text-xs font-bold text-slate-900 dark:text-slate-100">سجل أذونات التسليم</h3>
             {(db.inventoryIssues || []).length === 0 ? (
-              <p className="py-6 text-center text-slate-500">لا توجد أذونات تسليم صادرة.</p>
+              <p className="py-4 text-center text-slate-500">لا توجد أذونات تسليم صادرة.</p>
             ) : (
               <div className="divide-y divide-slate-100 dark:divide-slate-800">
                 {db.inventoryIssues.map(v => (
-                  <div key={v.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                  <div key={v.id} className="flex flex-wrap items-center justify-between gap-2.5 py-2">
                     <div>
                       <p className="font-semibold">
                         <span className="font-mono-num text-blue-700 dark:text-blue-400">{v.voucherNo}</span> ·{' '}
@@ -1313,7 +1313,7 @@ export const InventoryPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => printDeliveryVoucherDocument(v, db.settings)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 font-semibold hover:bg-slate-50 dark:border-slate-700"
+                      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold hover:bg-slate-50 dark:border-slate-700"
                     >
                       <Printer className="h-3.5 w-3.5" />
                       طباعة الإذن
@@ -1328,14 +1328,14 @@ export const InventoryPage: React.FC = () => {
 
       {/* TAB 4: MOVEMENTS */}
       {tab === 'movements' && (
-        <div className="rounded-xl border border-slate-200 bg-white p-5 text-xs dark:border-slate-800 dark:bg-slate-900">
-          <div className="mb-4 flex flex-wrap items-end gap-3">
+        <div className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs dark:border-slate-800 dark:bg-slate-900">
+          <div className="mb-3 flex flex-wrap items-end gap-2">
             <div>
               <label className="mb-1 block text-[11px] text-slate-500">الصنف</label>
               <select
                 value={movItemFilter}
                 onChange={e => setMovItemFilter(e.target.value)}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 dark:border-slate-700 dark:bg-slate-800"
+                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 dark:border-slate-700 dark:bg-slate-800"
               >
                 <option value="">كل الأصناف</option>
                 {items.map(i => (
@@ -1350,7 +1350,7 @@ export const InventoryPage: React.FC = () => {
               <select
                 value={movTypeFilter}
                 onChange={e => setMovTypeFilter(e.target.value)}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 dark:border-slate-700 dark:bg-slate-800"
+                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 dark:border-slate-700 dark:bg-slate-800"
               >
                 <option value="">الكل</option>
                 <option value="opening">افتتاحي</option>
@@ -1366,7 +1366,7 @@ export const InventoryPage: React.FC = () => {
                 dir="ltr"
                 value={movFrom}
                 onChange={e => setMovFrom(e.target.value)}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono-num dark:border-slate-700 dark:bg-slate-800"
+                className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 font-mono-num dark:border-slate-700 dark:bg-slate-800"
               />
             </div>
             <div>
@@ -1376,7 +1376,7 @@ export const InventoryPage: React.FC = () => {
                 dir="ltr"
                 value={movTo}
                 onChange={e => setMovTo(e.target.value)}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono-num dark:border-slate-700 dark:bg-slate-800"
+                className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 font-mono-num dark:border-slate-700 dark:bg-slate-800"
               />
             </div>
             <button
@@ -1397,7 +1397,7 @@ export const InventoryPage: React.FC = () => {
                   db.settings
                 )
               }
-              className="mr-auto inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 font-semibold hover:bg-slate-50 dark:border-slate-700"
+              className="mr-auto inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 px-2.5 py-1 font-semibold hover:bg-slate-50 dark:border-slate-700"
             >
               <Printer className="h-3.5 w-3.5" />
               طباعة التقرير
@@ -1408,30 +1408,30 @@ export const InventoryPage: React.FC = () => {
             <table className="w-full text-right">
               <thead>
                 <tr className="border-b border-slate-200 text-[11px] text-slate-500 dark:border-slate-800">
-                  <th className="pb-2">التاريخ</th>
-                  <th className="pb-2">النوع</th>
-                  <th className="pb-2">الصنف</th>
-                  <th className="pb-2">الحركة</th>
-                  <th className="pb-2">الرصيد التراكمي</th>
-                  <th className="pb-2">المرجع</th>
+                  <th className="pb-1.5">التاريخ</th>
+                  <th className="pb-1.5">النوع</th>
+                  <th className="pb-1.5">الصنف</th>
+                  <th className="pb-1.5">الحركة</th>
+                  <th className="pb-1.5">الرصيد التراكمي</th>
+                  <th className="pb-1.5">المرجع</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {movementsWithBalance.map(m => (
-                  <tr key={m.id}>
-                    <td className="py-2 font-mono-num">{m.date}</td>
-                    <td className="py-2 font-semibold">{movTypeLabel(m.type)}</td>
-                    <td className="py-2">{m.itemName}</td>
+                  <tr key={m.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                    <td className="py-1.5 font-mono-num">{m.date}</td>
+                    <td className="py-1.5 font-semibold">{movTypeLabel(m.type)}</td>
+                    <td className="py-1.5">{m.itemName}</td>
                     <td
-                      className={`py-2 font-mono-num font-bold ${
+                      className={`py-1.5 font-mono-num font-bold ${
                         m.signed >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'
                       }`}
                     >
                       {m.signed > 0 ? '+' : ''}
                       {fmt(m.signed)} {m.unit}
                     </td>
-                    <td className="py-2 font-mono-num">{fmt(m.balanceAfter)}</td>
-                    <td className="py-2 text-slate-500">{m.reference}</td>
+                    <td className="py-1.5 font-mono-num">{fmt(m.balanceAfter)}</td>
+                    <td className="py-1.5 text-slate-500">{m.reference}</td>
                   </tr>
                 ))}
               </tbody>
@@ -1442,35 +1442,35 @@ export const InventoryPage: React.FC = () => {
 
       {/* TAB 5: STOCKTAKE */}
       {tab === 'stocktake' && (
-        <div className="space-y-6">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 text-xs dark:border-slate-800 dark:bg-slate-900">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-3">
+        <div className="space-y-3.5">
+          <div className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs dark:border-slate-800 dark:bg-slate-900">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-2">
                 <input
                   type="date"
                   dir="ltr"
                   value={stDate}
                   onChange={e => setStDate(e.target.value)}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono-num dark:border-slate-700 dark:bg-slate-800"
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono-num dark:border-slate-700 dark:bg-slate-800"
                 />
                 <input
                   type="text"
                   value={stNote}
                   onChange={e => setStNote(e.target.value)}
                   placeholder="ملاحظة الجرد الدوري..."
-                  className="w-56 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 dark:border-slate-700 dark:bg-slate-800"
+                  className="w-52 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 dark:border-slate-700 dark:bg-slate-800"
                 />
               </div>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
                   onClick={handleDownloadStocktakeTemplate}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 font-semibold hover:bg-slate-50 dark:border-slate-700"
+                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 px-2.5 py-1 font-semibold hover:bg-slate-50 dark:border-slate-700"
                 >
                   <Download className="h-3.5 w-3.5" />
                   قالب CSV
                 </button>
-                <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 font-semibold hover:bg-slate-50 dark:border-slate-700">
+                <label className="inline-flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 px-2.5 py-1 font-semibold hover:bg-slate-50 dark:border-slate-700">
                   <Upload className="h-3.5 w-3.5" />
                   استيراد CSV
                   <input
@@ -1483,7 +1483,7 @@ export const InventoryPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => void handleSaveStocktake()}
-                  className="rounded-lg bg-blue-700 px-4 py-1.5 font-semibold text-white hover:bg-blue-800"
+                  className="shrink-0 whitespace-nowrap rounded-lg bg-blue-700 px-3 py-1 font-semibold text-white hover:bg-blue-800"
                 >
                   اعتماد الفروقات
                 </button>
@@ -1494,11 +1494,11 @@ export const InventoryPage: React.FC = () => {
               <table className="w-full text-right">
                 <thead>
                   <tr className="border-b border-slate-200 text-[11px] text-slate-500 dark:border-slate-800">
-                    <th className="pb-2">الصنف</th>
-                    <th className="w-24 pb-2">الدفتري</th>
-                    <th className="w-28 pb-2">الجرد الفعلي</th>
-                    <th className="w-24 pb-2">الفارق</th>
-                    <th className="pb-2">سبب الفارق (إلزامي عند الاختلاف)</th>
+                    <th className="pb-1.5">الصنف</th>
+                    <th className="w-24 pb-1.5">الدفتري</th>
+                    <th className="w-28 pb-1.5">الجرد الفعلي</th>
+                    <th className="w-24 pb-1.5">الفارق</th>
+                    <th className="pb-1.5">سبب الفارق (إلزامي عند الاختلاف)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -1507,11 +1507,11 @@ export const InventoryPage: React.FC = () => {
                     const delta = Number(countedStr) - Number(i.stock);
                     return (
                       <tr key={i.id}>
-                        <td className="py-2 font-medium">
+                        <td className="py-1.5 font-medium">
                           {i.name} ({i.unit})
                         </td>
-                        <td className="py-2 font-mono-num">{fmt(i.stock)}</td>
-                        <td className="py-2">
+                        <td className="py-1.5 font-mono-num">{fmt(i.stock)}</td>
+                        <td className="py-1.5">
                           <input
                             type="number"
                             min="0"
@@ -1519,11 +1519,11 @@ export const InventoryPage: React.FC = () => {
                             dir="ltr"
                             value={countedStr}
                             onChange={e => setStCounts(p => ({ ...p, [i.id]: e.target.value }))}
-                            className="w-24 rounded border border-slate-200 bg-slate-50 px-2 py-1 font-mono-num dark:border-slate-700 dark:bg-slate-800"
+                            className="w-24 rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono-num dark:border-slate-700 dark:bg-slate-800"
                           />
                         </td>
                         <td
-                          className={`py-2 font-mono-num font-bold ${
+                          className={`py-1.5 font-mono-num font-bold ${
                             Math.abs(delta) < 1e-6
                               ? 'text-slate-400'
                               : delta > 0
@@ -1534,13 +1534,13 @@ export const InventoryPage: React.FC = () => {
                           {delta > 0 ? '+' : ''}
                           {fmt(delta)}
                         </td>
-                        <td className="py-2">
+                        <td className="py-1.5">
                           <input
                             type="text"
                             value={stReasons[i.id] || ''}
                             onChange={e => setStReasons(p => ({ ...p, [i.id]: e.target.value }))}
                             placeholder={Math.abs(delta) > 1e-6 ? 'مطلوب...' : '—'}
-                            className="w-full rounded border border-slate-200 bg-slate-50 px-2 py-1 dark:border-slate-700 dark:bg-slate-800"
+                            className="w-full rounded border border-slate-200 bg-slate-50 px-2 py-0.5 dark:border-slate-700 dark:bg-slate-800"
                           />
                         </td>
                       </tr>
@@ -1561,9 +1561,9 @@ export const InventoryPage: React.FC = () => {
             if (e.target === e.currentTarget) setEditItem(null);
           }}
         >
-          <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">تعديل صنف مخزني</h3>
-            <form onSubmit={handleSaveEdit} className="mt-4 space-y-3 text-xs">
+          <div className="w-full max-w-sm rounded-lg border border-slate-200 bg-white p-4 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+            <h3 className="text-xs font-bold text-slate-900 dark:text-slate-100">تعديل صنف مخزني</h3>
+            <form onSubmit={handleSaveEdit} className="mt-3 space-y-2.5 text-xs">
               <div>
                 <label className="mb-1 block font-semibold">اسم الصنف</label>
                 <input
@@ -1571,7 +1571,7 @@ export const InventoryPage: React.FC = () => {
                   required
                   value={editName}
                   onChange={e => setEditName(e.target.value)}
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800"
                 />
               </div>
               <div>
@@ -1583,18 +1583,18 @@ export const InventoryPage: React.FC = () => {
                   dir="ltr"
                   value={editMinStock}
                   onChange={e => setEditMinStock(Number(e.target.value))}
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono-num dark:border-slate-700 dark:bg-slate-800"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono-num dark:border-slate-700 dark:bg-slate-800"
                 />
               </div>
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex justify-end gap-2 pt-1.5">
                 <button
                   type="button"
                   onClick={() => setEditItem(null)}
-                  className="rounded-lg border border-slate-200 px-4 py-2 font-semibold dark:border-slate-700"
+                  className="rounded-lg border border-slate-200 px-3.5 py-1.5 font-semibold dark:border-slate-700"
                 >
                   إلغاء
                 </button>
-                <button type="submit" className="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white">
+                <button type="submit" className="rounded-lg bg-blue-700 px-3.5 py-1.5 font-semibold text-white">
                   حفظ
                 </button>
               </div>
@@ -1611,8 +1611,8 @@ export const InventoryPage: React.FC = () => {
             if (e.target === e.currentTarget) setInvoiceModalSrc('');
           }}
         >
-          <div className="w-full max-w-2xl rounded-xl bg-white p-4 dark:bg-slate-900">
-            <div className="mb-3 flex items-center justify-between">
+          <div className="w-full max-w-xl rounded-lg bg-white p-3.5 dark:bg-slate-900">
+            <div className="mb-2.5 flex items-center justify-between">
               <p className="text-xs font-bold">{invoiceModalTitle}</p>
               <button type="button" onClick={() => setInvoiceModalSrc('')} className="p-1">
                 <X className="h-4 w-4" />
